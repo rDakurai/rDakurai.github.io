@@ -229,6 +229,7 @@
   #boot .bt-row.final .l { padding:0 .6rem; background:rgb(var(--bt)); color:#0d0c0a; }
   #boot .bt-title { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; opacity:0; padding:0 1rem; }
   #boot .bt-title.on { opacity:1; animation:bt-flick .4s steps(1) 1; }
+  #boot.leaving .bt-title.on { opacity:0; animation:none; }
   @keyframes bt-flick { 0% { opacity:.25; } 25% { opacity:1; } 45% { opacity:.4; } 60%,100% { opacity:1; } }
   #boot .bt-big { display:inline-flex; align-items:center; margin-right:-.5em; font:300 clamp(2.2rem,7.5vw,5.6rem)/1 var(--cond); letter-spacing:.5em; text-transform:uppercase; }
   #boot .bt-big::before { content:""; width:.34em; height:.34em; margin-right:.7em; background:currentColor; }
