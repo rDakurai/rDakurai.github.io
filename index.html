@@ -1,131 +1,363 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portafolio Académico Profesional | Daniel León</title>
-<meta name="description" content="Repositorio centralizado para documentar mis proyectos y actividades de Desarrollo de Aplicaciones Web. Ingeniería en Sistemas - UEES.">
+<meta name="description" content="Repositorio centralizado para documentar mis proyectos y ejercicios universitarios. Ingeniería en Sistemas - UEES.">
+<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-  @font-face { font-family:"Jost"; src:url(fonts/jost-latin-300-normal.woff2) format("woff2"); font-weight:300; font-display:swap; }
-  @font-face { font-family:"Jost"; src:url(fonts/jost-latin-500-normal.woff2) format("woff2"); font-weight:500; font-display:swap; }
-  @font-face { font-family:"Hanken"; src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
-  @font-face { font-family:"Hanken"; src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"BarlowC"; src:url(fonts/barlow-condensed-latin-300-normal.woff2) format("woff2"); font-weight:300; font-display:swap; }
+  @font-face { font-family:"BarlowC"; src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2"); font-weight:500; font-display:swap; }
+  @font-face { font-family:"Barlow"; src:url(fonts/barlow-latin-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Barlow"; src:url(fonts/barlow-latin-500-normal.woff2) format("woff2"); font-weight:500; font-display:swap; }
 
-  /* Paleta de menú de sistema: dos tonos arena y tinta parda. Sin acento de color. */
-  :root {
-    --arena:#d4d0ba; --arena-2:#c6c2ab; --arena-3:#e2dfcd; --tinta:#4a473f; --tinta-2:#38362f; --tenue:#716d60;
-    --ease:cubic-bezier(.16,1,.3,1);
-  }
+  :root[data-theme="claro"] { --bg:#d3cfb9; --panel:#dcd9c5; --ink:#4a473f; --ink-strong:#34322b; --mute:#7a7664; --sel-bg:#4a473f; --sel-fg:#dcd9c5; --hair:rgba(74,71,63,.28); --grid:rgba(74,71,63,.08); }
+  :root[data-theme="oscuro"] { --bg:#2a2924; --panel:#33312c; --ink:#d3cfb9; --ink-strong:#ece8d3; --mute:#979381; --sel-bg:#d3cfb9; --sel-fg:#2a2924; --hair:rgba(211,207,185,.26); --grid:rgba(211,207,185,.07); }
+  :root { --ease:cubic-bezier(.16,1,.3,1); --cond:"BarlowC", "Arial Narrow", sans-serif; --ui:"Barlow", system-ui, sans-serif; }
+
   * { box-sizing:border-box; }
-  html { scrollbar-color:var(--tinta) var(--arena-2); }
-  body { margin:0; background:var(--arena); color:var(--tinta); font:400 1rem/1.65 "Hanken", system-ui, sans-serif; }
-  ::selection { background:var(--tinta); color:var(--arena); }
+  html { scrollbar-color:var(--ink) var(--bg); }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font:400 1rem/1.55 var(--ui); transition:background-color .4s, color .4s; overflow-x:hidden; }
+  ::selection { background:var(--sel-bg); color:var(--sel-fg); }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; padding:0; text-align:left; }
   a { color:inherit; }
-  :focus-visible { outline:2px solid var(--tinta-2); outline-offset:3px; }
+  :focus-visible { outline:2px solid var(--ink-strong); outline-offset:3px; }
+  .lbl { font:500 .72rem/1 var(--ui); letter-spacing:.26em; text-transform:uppercase; }
 
-  .marco { max-width:1080px; margin:0 auto; padding:0 clamp(1.25rem,5vw,3rem); }
+  /* Fondo: rejilla + geometría de menú de sistema, con paralaje leve */
+  .fondo { position:fixed; inset:-40px; z-index:-1; pointer-events:none; }
+  .fondo .rejilla { position:absolute; inset:0; background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size:72px 72px; transform:translate3d(calc(var(--px,0)*-7px), calc(var(--py,0)*-7px), 0); transition:transform .5s var(--ease); }
+  .fondo svg { position:absolute; inset:0; width:100%; height:100%; transform:translate3d(calc(var(--px,0)*-16px), calc(var(--py,0)*-16px), 0); transition:transform .8s var(--ease); }
+  .fondo svg * { fill:none; stroke:var(--ink); stroke-opacity:.13; stroke-width:1.2; }
 
-  /* Barra superior: línea fina + marcador cuadrado */
-  .barra { border-bottom:1px solid var(--tinta); }
-  .barra .marco { display:flex; justify-content:space-between; gap:1rem; padding-block:.9rem; font:500 .8rem/1 "Jost", sans-serif; letter-spacing:.22em; text-transform:uppercase; }
-  .barra b { font-weight:500; display:flex; align-items:center; gap:.7rem; }
-  .barra b::before { content:""; width:.55rem; height:.55rem; background:var(--tinta); }
+  .app { max-width:1480px; margin:0 auto; padding:1.5rem clamp(1rem,3vw,3rem) 1.2rem; }
 
-  .portada { padding:clamp(3rem,9vw,7rem) 0 clamp(2.5rem,6vw,4.5rem); }
-  .portada h1 { font:300 clamp(2.6rem,10vw,7rem)/1 "Jost", sans-serif; letter-spacing:.12em; text-transform:uppercase; margin:0; }
-  .portada h1 span { display:block; clip-path:inset(0 100% 0 0); animation:barrido 1s var(--ease) .1s forwards; }
-  .portada h1 span + span { animation-delay:.3s; }
-  @keyframes barrido { to { clip-path:inset(0 0 0 0); } }
-  .portada p { margin:1.75rem 0 0; max-width:46ch; font-size:1.1rem; color:var(--tenue); }
-  .portada p a { color:var(--tinta); font-weight:600; }
-  .cifras { display:flex; gap:2.5rem; margin:2.25rem 0 0; padding:0; font:500 .8rem/1 "Jost", sans-serif; letter-spacing:.22em; text-transform:uppercase; font-variant-numeric:tabular-nums; }
-  .cifras div { display:flex; gap:.8rem; align-items:baseline; }
-  .cifras dd { margin:0; font:300 2.4rem/1 "Jost", sans-serif; letter-spacing:.05em; }
-  .cifras dt { order:2; }
+  /* Barra superior */
+  .top { display:flex; align-items:center; gap:1rem; }
+  .top b { display:flex; align-items:center; gap:.7rem; font:500 1.1rem/1 var(--cond); letter-spacing:.18em; text-transform:uppercase; white-space:nowrap; }
+  .top b::before, .top .fin::before { content:""; width:.5rem; height:.5rem; background:var(--ink); }
+  .top .sub { color:var(--mute); }
+  .top .linea { flex:1; height:1px; background:var(--ink); opacity:.7; min-width:1rem; }
+  .top .fin { display:flex; align-items:center; gap:.7rem; white-space:nowrap; }
+  .top .fin::before { order:2; }
+  .tema { border:1px solid var(--ink); padding:.5rem .8rem; transition:background-color .2s, color .2s; }
+  .tema:hover { background:var(--sel-bg); color:var(--sel-fg); }
 
-  /* Grupos: cada parcial es un menú */
-  .grupo { padding:clamp(2rem,5vw,3.5rem) 0; }
-  .grupo-cab { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem 2rem; padding-bottom:.9rem; border-bottom:1px solid var(--tinta); }
-  .grupo-cab h2 { font:500 1.15rem/1 "Jost", sans-serif; letter-spacing:.28em; text-transform:uppercase; margin:0; display:flex; align-items:center; gap:.8rem; }
-  .grupo-cab h2::before { content:""; width:.7rem; height:.7rem; border:1.5px solid var(--tinta); transform:rotate(45deg); }
-  .grupo-cab p { margin:0; color:var(--tenue); font-size:.95rem; }
+  /* Rejilla principal de tres columnas, como el terminal de referencia */
+  .main { display:grid; grid-template-columns:minmax(230px,290px) minmax(0,1fr) minmax(250px,320px); gap:clamp(1.25rem,3vw,3rem); margin-top:1.75rem; align-items:start; }
+  @media (max-width:1100px) { .main { grid-template-columns:minmax(210px,260px) minmax(0,1fr); } .col-der { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; } }
+  @media (max-width:760px) { .main { grid-template-columns:1fr; } .col-der { grid-template-columns:1fr; } .top .sub, .top .fin { display:none; } }
 
-  ul.menu { list-style:none; margin:0; padding:0; }
-  /* La fila seleccionada se invierte: la marca del menú */
-  .item { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.2rem 1.5rem; padding:1.1rem 1.1rem 1.2rem 2.4rem; border-bottom:1px solid var(--arena-2); isolation:isolate; transition:color .2s var(--ease); }
-  .item::before { content:""; position:absolute; left:1.1rem; top:1.55rem; width:.5rem; height:.5rem; background:var(--tinta); transition:background-color .2s; }
-  .item::after { content:""; position:absolute; inset:0; background:var(--tinta); z-index:-1; clip-path:inset(0 100% 0 0); transition:clip-path .45s var(--ease); }
-  .item:hover, .item:focus-within { color:var(--arena); }
-  .item:hover::after, .item:focus-within::after { clip-path:inset(0 0 0 0); }
-  .item:hover::before, .item:focus-within::before { background:var(--arena); }
-  .item h3 { font:500 clamp(1.1rem,2.4vw,1.4rem)/1.25 "Jost", sans-serif; letter-spacing:.1em; text-transform:uppercase; margin:0; }
-  .item .tipo { font:500 .78rem/1 "Jost", sans-serif; letter-spacing:.2em; text-transform:uppercase; padding-top:.45rem; text-align:right; white-space:nowrap; opacity:.75; }
-  .item .tec { grid-column:1; margin:0; font-size:.9rem; letter-spacing:.04em; opacity:.8; }
-  .item .desc, .item .aprendido { grid-column:1; margin:.45rem 0 0; max-width:64ch; }
-  .item .desc.pendiente { opacity:.6; }
-  .item .aprendido b { font-weight:600; }
-  .item figure { grid-column:1 / -1; margin:.9rem 0 0; }
-  .item img { display:block; width:100%; max-width:620px; border:1px solid currentColor; }
-  .item .enlace, .item .sin-repo { grid-column:1; justify-self:start; margin-top:.7rem; font:500 .8rem/1 "Jost", sans-serif; letter-spacing:.22em; text-transform:uppercase; }
-  .item .enlace { padding:.55rem .9rem; border:1px solid currentColor; text-decoration:none; transition:background-color .2s, color .2s; }
-  .item .enlace::after { content:"  ›"; }
-  .item .enlace:hover { background:var(--arena); color:var(--tinta-2); }
-  .item .sin-repo { opacity:.6; padding-block:.55rem; }
-  @media (max-width:540px) { .item { grid-template-columns:1fr; } .item .tipo { text-align:left; order:-1; padding:0 0 .35rem; } }
+  /* Izquierda: reloj, fecha, menú-filtro */
+  .reloj { font:300 clamp(3.4rem,7vw,5.4rem)/1 var(--cond); letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+  .reloj small { font-size:.36em; margin-left:.35em; color:var(--mute); }
+  .regla { height:7px; margin:.8rem 0 .7rem; border-top:1px solid var(--ink); background:repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 9px); opacity:.7; }
+  .fecha { display:flex; gap:.7rem; align-items:center; }
+  .fecha::before { content:""; width:.45rem; height:.45rem; background:var(--ink); flex:none; }
+  .menu-tit { margin:1.6rem 0 .7rem; color:var(--mute); }
+  .menu { display:grid; gap:.55rem; }
+  .menu button { position:relative; display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.7rem .9rem .7rem 1.9rem; background:var(--panel); box-shadow:2px 3px 0 var(--hair); font:500 1.02rem/1.15 var(--cond); letter-spacing:.14em; text-transform:uppercase; transition:background-color .2s, color .2s, transform .25s var(--ease); }
+  .menu button::before { content:""; position:absolute; left:.8rem; top:50%; width:.4rem; height:.4rem; margin-top:-.2rem; background:currentColor; }
+  .menu button:hover { transform:translateX(4px); }
+  .menu button .n { color:var(--mute); font-variant-numeric:tabular-nums; letter-spacing:.08em; }
+  .menu button[aria-pressed="true"] { background:var(--sel-bg); color:var(--sel-fg); box-shadow:none; }
+  .menu button[aria-pressed="true"] .n { color:inherit; opacity:.7; }
+  .menu button[aria-pressed="true"]::after { content:"➤"; position:absolute; left:-1.6rem; top:50%; transform:translateY(-52%); color:var(--ink-strong); font-size:.95rem; }
+  .menu button.vacia:not([aria-pressed="true"]) { opacity:.62; }
 
-  footer .marco { border-top:1px solid var(--tinta); padding-block:1.25rem 3rem; margin-top:1rem; font:500 .75rem/1 "Jost", sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--tenue); }
+  /* Centro: nombre con glitch y panel */
+  .nombre { position:relative; display:inline-block; margin:0; font:300 clamp(2.5rem,6vw,5.2rem)/1 var(--cond); letter-spacing:.16em; text-transform:uppercase; white-space:nowrap; }
+  .nombre::before, .nombre::after { content:attr(data-text); position:absolute; left:0; top:0; opacity:0; pointer-events:none; }
+  .nombre::after { color:var(--mute); }
+  .nombre.glitch::before { opacity:1; animation:g1 .34s steps(2, end) both; }
+  .nombre.glitch::after  { opacity:1; animation:g2 .34s steps(2, end) both; }
+  @keyframes g1 { 0%{clip-path:inset(12% 0 70% 0);transform:translate(-5px,0)} 25%{clip-path:inset(62% 0 8% 0);transform:translate(6px,0)} 50%{clip-path:inset(36% 0 42% 0);transform:translate(-3px,0)} 75%{clip-path:inset(78% 0 4% 0);transform:translate(4px,0)} 100%{clip-path:inset(0 0 100% 0)} }
+  @keyframes g2 { 0%{clip-path:inset(55% 0 20% 0);transform:translate(5px,0)} 33%{clip-path:inset(8% 0 78% 0);transform:translate(-6px,0)} 66%{clip-path:inset(48% 0 30% 0);transform:translate(3px,0)} 100%{clip-path:inset(0 0 100% 0)} }
+  .lema { margin:.9rem 0 1.6rem; color:var(--mute); display:flex; gap:.8rem; align-items:center; }
+  .lema::before { content:""; width:.45rem; height:.45rem; background:var(--ink); }
 
-  @media (prefers-reduced-motion:reduce) { .portada h1 span { animation:none; clip-path:none; } .item::after, .item { transition:none; } }
+  .panel { position:relative; background:var(--panel); box-shadow:3px 4px 0 var(--hair); }
+  .panel::before, .panel::after { content:""; position:absolute; width:20px; height:20px; border:2px solid var(--ink); pointer-events:none; }
+  .panel::before { left:-9px; top:-9px; border-right:0; border-bottom:0; }
+  .panel::after { right:-9px; bottom:-9px; border-left:0; border-top:0; }
+  .panel-cab { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1rem; background:var(--hair); }
+  .panel-cab h2 { margin:0; display:flex; align-items:center; gap:.7rem; font:500 1.15rem/1.1 var(--cond); letter-spacing:.2em; text-transform:uppercase; }
+  .panel-cab h2::before { content:""; width:.5rem; height:.5rem; background:currentColor; flex:none; }
+  .panel-cab .meta { color:var(--mute); white-space:nowrap; }
+  .panel-cuerpo { padding:1.2rem 1.4rem 1.5rem; }
+
+  .datos { margin:0 0 1.4rem; display:grid; }
+  .datos div { display:grid; grid-template-columns:minmax(120px,170px) 1fr; gap:1rem; padding:.5rem 0; border-bottom:1px solid var(--hair); align-items:baseline; }
+  .datos dt { color:var(--mute); }
+  .datos dd { margin:0; font:500 1rem/1.3 var(--cond); letter-spacing:.14em; text-transform:uppercase; }
+
+  ul.lista { list-style:none; margin:0; padding:0; }
+  .act { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.3rem 1.2rem; padding:1.05rem 1rem 1.15rem 2rem; border-top:1px solid var(--hair); isolation:isolate; transition:color .2s; }
+  .act::before { content:""; position:absolute; left:.85rem; top:1.5rem; width:.42rem; height:.42rem; background:currentColor; }
+  .act::after { content:""; position:absolute; inset:0; background:var(--sel-bg); z-index:-1; clip-path:inset(0 100% 0 0); transition:clip-path .45s var(--ease); }
+  .act:hover, .act:focus-within { color:var(--sel-fg); }
+  .act:hover::after, .act:focus-within::after { clip-path:inset(0); }
+  .act h3 { margin:0; font:500 clamp(1.1rem,2vw,1.4rem)/1.2 var(--cond); letter-spacing:.1em; text-transform:uppercase; }
+  .act .quien { text-align:right; white-space:nowrap; opacity:.75; line-height:1.5; }
+  .tags { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.2rem; }
+  .tag { padding:.28rem .6rem .28rem .5rem; border:1px solid currentColor; font:500 .72rem/1 var(--ui); letter-spacing:.14em; text-transform:uppercase; display:inline-flex; align-items:center; gap:.4rem; }
+  .tag::before { content:""; width:.3rem; height:.3rem; background:currentColor; }
+  .act .desc, .act .aprendido { grid-column:1; margin:.3rem 0 0; max-width:62ch; }
+  .act .desc.pendiente { opacity:.55; }
+  .act figure { grid-column:1 / -1; margin:.8rem 0 0; }
+  .act img { display:block; width:100%; max-width:620px; border:1px solid currentColor; }
+  .entrar, .sin-repo { grid-column:1; justify-self:start; margin-top:.8rem; }
+  .entrar { display:inline-flex; gap:.6rem; align-items:center; padding:.55rem .95rem; background:var(--sel-bg); color:var(--sel-fg); text-decoration:none; font:500 .76rem/1 var(--ui); letter-spacing:.24em; text-transform:uppercase; outline:1px solid transparent; transition:outline-color .2s, background-color .2s; }
+  .act:hover .entrar { background:var(--sel-fg); color:var(--sel-bg); }
+  .sin-repo { opacity:.6; }
+  .vacio { padding:2.2rem 0 1rem; text-align:center; color:var(--mute); }
+  .vacio strong { display:block; margin-bottom:.4rem; font:300 2rem/1 var(--cond); letter-spacing:.2em; text-transform:uppercase; color:var(--ink); }
+  @media (max-width:560px) { .act { grid-template-columns:1fr; } .act .quien { text-align:left; order:-1; } .datos div { grid-template-columns:1fr; gap:.2rem; } }
+
+  /* Derecha: estado y registro del pod */
+  .col-der { display:grid; gap:1.5rem; }
+  .estado h4, .pod h4 { margin:0; padding:.65rem 1rem; background:var(--hair); display:flex; justify-content:space-between; gap:1rem; font:500 .95rem/1.1 var(--cond); letter-spacing:.2em; text-transform:uppercase; }
+  .estado h4 span:first-child, .pod h4 span:first-child { display:flex; align-items:center; gap:.6rem; }
+  .estado h4 span:first-child::before, .pod h4 span:first-child::before { content:""; width:.45rem; height:.45rem; background:currentColor; }
+  .estado h4 span:last-child, .pod h4 span:last-child { color:var(--mute); font-size:.72rem; letter-spacing:.24em; }
+  .cifras { display:grid; grid-template-columns:1fr 1fr; background:var(--panel); box-shadow:3px 4px 0 var(--hair); }
+  .cifras div { padding:1rem 1rem 1.1rem; }
+  .cifras div + div { border-left:1px solid var(--hair); }
+  .cifras dd { margin:.4rem 0 0; font:300 3.2rem/1 var(--cond); letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+  .cifras dt { color:var(--mute); line-height:1.4; }
+  .pod { box-shadow:3px 4px 0 var(--hair); background:var(--panel); }
+  .pod-log { margin:0; padding:.9rem 1rem 1.1rem; min-height:15rem; list-style:none; display:flex; flex-direction:column; justify-content:flex-end; gap:.7rem; font-size:.95rem; }
+  .pod-log li { line-height:1.45; }
+  .pod-log li:not(:last-child) { opacity:.6; }
+  .pod-log li:nth-last-child(n+5) { opacity:.3; }
+  .pod-log time { color:var(--mute); margin-right:.5rem; font-variant-numeric:tabular-nums; font-size:.82rem; }
+  .cursor { display:inline-block; width:.55em; height:1em; margin-left:.15em; vertical-align:-.12em; background:var(--ink); animation:parpadeo 1s steps(1) infinite; }
+  @keyframes parpadeo { 50% { opacity:0; } }
+
+  .pie { margin-top:2.5rem; border-top:1.5px dashed var(--ink); padding-top:.9rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; color:var(--mute); }
+  .lateral { position:fixed; right:.7rem; top:50%; transform:translateY(-50%) rotate(180deg); writing-mode:vertical-rl; color:var(--mute); pointer-events:none; }
+  @media (max-width:1300px) { .lateral { display:none; } }
+
+  /* Arranque del sistema */
+  #boot { position:fixed; inset:0; z-index:50; display:grid; place-items:center; background:#1d1c19; color:#d3cfb9; transition:opacity .6s, visibility .6s; }
+  #boot.fuera { opacity:0; visibility:hidden; }
+  #boot .caja { width:min(560px,86vw); }
+  #boot pre { margin:0 0 1.4rem; min-height:11.5rem; font:400 .95rem/1.7 var(--ui); letter-spacing:.12em; white-space:pre-wrap; text-transform:uppercase; }
+  #boot .barra { height:6px; border:1px solid #d3cfb9; padding:1px; }
+  #boot .barra i { display:block; height:100%; width:0; background:#d3cfb9; transition:width .25s linear; }
+  #boot .omitir { margin-top:1rem; opacity:.5; }
+
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } .fondo .rejilla, .fondo svg { transform:none; } }
 </style>
 </head>
 <body>
-<div class="barra"><div class="marco"><b id="curso"></b><span id="uni"></span></div></div>
-<header class="portada">
-  <div class="marco">
-    <h1 id="nombre" aria-label=""></h1>
-    <p id="intro"></p>
-    <dl class="cifras" id="cifras"></dl>
+<div class="fondo" id="fondo" aria-hidden="true">
+  <div class="rejilla"></div>
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <circle cx="1280" cy="760" r="380"/><circle cx="1280" cy="760" r="330"/><circle cx="260" cy="150" r="260"/>
+    <line x1="420" y1="-20" x2="1180" y2="1020"/><line x1="560" y1="-20" x2="1320" y2="1020"/><line x1="700" y1="-20" x2="1460" y2="1020"/>
+  </svg>
+</div>
+
+<div id="boot" aria-hidden="true"><div class="caja"><pre id="bootlog"></pre><div class="barra"><i id="bootbar"></i></div><div class="omitir lbl">Pulsa cualquier tecla para omitir</div></div></div>
+
+<div class="app">
+  <div class="top">
+    <b>YoRHa <span class="sub">// Terminal académica</span></b>
+    <span class="linea"></span>
+    <span class="fin lbl" id="estado-sys">Sistema nominal</span>
+    <button class="tema lbl" id="tema" type="button"></button>
   </div>
-</header>
-<main class="marco" id="app"></main>
-<footer><div class="marco" id="foot"></div></footer>
+
+  <div class="main">
+    <aside class="col-izq">
+      <div class="reloj" id="reloj" aria-label="Hora actual"></div>
+      <div class="regla"></div>
+      <div class="fecha lbl" id="fecha"></div>
+      <div class="menu-tit lbl">Materias</div>
+      <nav class="menu" id="menu" aria-label="Filtrar por materia"></nav>
+    </aside>
+
+    <section class="col-centro">
+      <h1 class="nombre" id="nombre"></h1>
+      <div class="lema lbl" id="lema"></div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </section>
+
+    <aside class="col-der">
+      <div class="estado">
+        <h4><span>Estado</span><span>Sincronizado</span></h4>
+        <dl class="cifras" id="cifras"></dl>
+      </div>
+      <div class="pod">
+        <h4><span>Pod 042 // Log</span><span>Transmitiendo</span></h4>
+        <ul class="pod-log" id="log" aria-live="off"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pie lbl"><span id="pie-a"></span><span id="pie-b"></span></div>
+</div>
+<div class="lateral lbl" id="lateral"></div>
+
 <script src="data.js"></script>
 <script>
 const P = PORTAFOLIO;
+const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad = n => String(n).padStart(2, '0');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-document.getElementById('curso').textContent = P.curso;
-document.getElementById('uni').textContent = P.universidad;
+/* Cifras reales: materia activa = con ejercicios; ejercicio subido = con repo */
+const todas = P.materias.flatMap(m => m.actividades);
+const activas = P.materias.filter(m => m.actividades.length).length;
+const subidos = todas.filter(a => a.repo).length;
 
-const [nom, ...ape] = P.autor.split(' ');
-const h1 = document.getElementById('nombre');
-h1.setAttribute('aria-label', P.autor);
-h1.innerHTML = `<span aria-hidden="true">${esc(nom)}</span><span aria-hidden="true">${esc(ape.join(' '))}</span>`;
+/* Tema claro / oscuro */
+function pintarTema() {
+  const t = document.documentElement.dataset.theme;
+  $('tema').textContent = t === 'oscuro' ? 'Tema: oscuro' : 'Tema: claro';
+  $('tema').setAttribute('aria-label', 'Cambiar tema, actual ' + t);
+}
+$('tema').onclick = () => {
+  const n = document.documentElement.dataset.theme === 'oscuro' ? 'claro' : 'oscuro';
+  document.documentElement.dataset.theme = n;
+  try { localStorage.setItem('tema', n); } catch (e) {}
+  pintarTema();
+  pod(`Informe: pantalla en modo ${n}.`);
+};
+pintarTema();
 
-document.getElementById('intro').innerHTML =
-  `Portafolio académico profesional. Proyectos y actividades de clase, cada uno con su repositorio en <a href="${esc(P.github)}">GitHub</a>.`;
+/* Cabecera, reloj y fecha */
+$('nombre').textContent = P.autor; $('nombre').dataset.text = P.autor;
+$('lema').textContent = `${P.carrera} // ${P.universidad}`;
+$('lateral').textContent = `${P.autor} // ${P.universidad} // Portafolio`;
+$('pie-a').textContent = `${P.autor} · ${P.universidad}`;
+$('pie-b').innerHTML = `<a href="${esc(P.github)}">GitHub</a>`;
+function tic() {
+  const d = new Date();
+  $('reloj').innerHTML = `${pad(d.getHours())}:${pad(d.getMinutes())}<small>${pad(d.getSeconds())}</small>`;
+  $('fecha').textContent = d.toLocaleDateString('es', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+}
+tic(); setInterval(tic, 1000);
 
-const total = P.parciales.reduce((n, p) => n + p.actividades.length, 0);
-document.getElementById('cifras').innerHTML =
-  `<div><dt>Actividades</dt><dd>${total}</dd></div><div><dt>Parciales</dt><dd>${P.parciales.length}</dd></div>`;
+/* Glitch del nombre cada cierto tiempo, breve */
+(function glitch() {
+  setTimeout(() => {
+    if (!reduce) { $('nombre').classList.add('glitch'); setTimeout(() => $('nombre').classList.remove('glitch'), 360); }
+    glitch();
+  }, 6000 + Math.random() * 5000);
+})();
 
-document.getElementById('app').innerHTML = P.parciales.map(p => `
-  <section class="grupo">
-    <div class="grupo-cab"><h2>${esc(p.nombre)}</h2><p>${esc(p.tema)}</p></div>
-    <ul class="menu">${p.actividades.map(a => `
-      <li class="item">
+/* Paralaje leve del fondo */
+addEventListener('pointermove', e => {
+  const f = $('fondo');
+  f.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3));
+  f.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3));
+});
+
+/* Registro del pod: escribe letra a letra */
+const logItems = [];
+let escribiendo = Promise.resolve();
+function pod(texto) {
+  escribiendo = escribiendo.then(async () => {
+    const d = new Date();
+    const li = document.createElement('li');
+    li.innerHTML = `<time>${pad(d.getHours())}:${pad(d.getMinutes())}</time><span></span><i class="cursor"></i>`;
+    const span = li.querySelector('span');
+    $('log').querySelectorAll('.cursor').forEach(c => c.remove());
+    $('log').appendChild(li);
+    logItems.push(li);
+    while (logItems.length > 6) logItems.shift().remove();
+    if (reduce) { span.textContent = texto; return; }
+    for (const ch of texto) { span.textContent += ch; await sleep(14); }
+  });
+}
+
+/* Menú-filtro */
+let sel = -1; // -1 = todas
+function pintarMenu() {
+  const items = [{ t: 'Todas', n: todas.length, vacia: false }].concat(
+    P.materias.map(m => ({ t: m.corto || m.nombre, n: m.actividades.length, vacia: !m.actividades.length })));
+  $('menu').innerHTML = items.map((it, i) =>
+    `<button type="button" aria-pressed="${i - 1 === sel}" data-i="${i - 1}" class="${it.vacia ? 'vacia' : ''}"><span>${esc(it.t)}</span><span class="n">${pad(it.n)}</span></button>`).join('');
+}
+$('menu').onclick = e => { const b = e.target.closest('button'); if (b) elegir(+b.dataset.i); };
+addEventListener('keydown', e => {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  e.preventDefault();
+  const total = P.materias.length + 1;
+  const i = (sel + 1 + (e.key === 'ArrowDown' ? 1 : -1) + total) % total - 1;
+  elegir(i); $('menu').querySelector('[aria-pressed="true"]').focus();
+});
+
+function fila(k, v) { return `<div><dt class="lbl">${k}</dt><dd>${v}</dd></div>`; }
+function pintarPanel() {
+  const m = sel >= 0 ? P.materias[sel] : null;
+  const acts = m ? m.actividades : todas.map((a, i) => a);
+  const nombre = m ? m.nombre : 'Todas las materias';
+  const repos = acts.filter(a => a.repo).length;
+  const tec = [...new Set(acts.flatMap(a => a.tecnologias))];
+  const datos = m
+    ? fila('Ejercicios', pad(acts.length)) + fila('Repositorios', pad(repos)) + fila('Tecnologías', tec.length ? tec.map(esc).join(' / ') : '—')
+    : fila('Materias', pad(P.materias.length)) + fila('Materias activas', pad(activas)) + fila('Ejercicios subidos', pad(subidos));
+  const lista = acts.length
+    ? `<ul class="lista">${acts.map(a => `
+      <li class="act">
         <h3>${esc(a.titulo)}</h3>
-        <span class="tipo">${esc(a.tipo)}</span>
-        ${a.tecnologias.length ? `<p class="tec">${a.tecnologias.map(esc).join(' / ')}</p>` : ''}
-        <p class="desc${a.descripcion ? '' : ' pendiente'}">${esc(a.descripcion || 'Descripción pendiente.')}</p>
+        <div class="quien lbl">${esc(a.tipo)}<br>${esc(a.parcial || '')}</div>
+        ${a.tecnologias.length ? `<div class="tags">${a.tecnologias.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+        <p class="desc${a.descripcion ? '' : ' pendiente'}">${esc(a.descripcion || '// Descripción pendiente')}</p>
         ${a.aprendizajes ? `<p class="aprendido"><b>Aprendí:</b> ${esc(a.aprendizajes)}</p>` : ''}
         ${a.imagen ? `<figure><img src="${esc(a.imagen)}" alt="Captura de ${esc(a.titulo)}" loading="lazy"></figure>` : ''}
-        ${a.repo ? `<a class="enlace" href="${esc(a.repo)}">Repositorio</a>` : '<span class="sin-repo">Sin repositorio</span>'}
-      </li>`).join('')}
-    </ul>
-  </section>`).join('');
+        ${a.repo ? `<a class="entrar" href="${esc(a.repo)}">Entrar ➤</a>` : '<span class="sin-repo lbl">Sin repositorio</span>'}
+      </li>`).join('')}</ul>`
+    : `<div class="vacio"><strong>Sin datos</strong><span class="lbl">Aún no hay ejercicios subidos en esta materia</span></div>`;
+  $('panel').innerHTML = `
+    <div class="panel-cab"><h2>${esc(nombre)}</h2><span class="meta lbl">${pad(acts.length)} ejercicios</span></div>
+    <div class="panel-cuerpo"><dl class="datos">${datos}</dl>${lista}</div>`;
+}
+function elegir(i, silencioso) {
+  sel = i; pintarMenu(); pintarPanel();
+  if (silencioso) return;
+  const m = i >= 0 ? P.materias[i] : null;
+  pod(m ? `Análisis: ${m.nombre}. ${m.actividades.length ? m.actividades.length + ' ejercicios registrados.' : 'Sin ejercicios registrados.'}`
+        : 'Informe: mostrando todas las materias.');
+}
 
-document.getElementById('foot').textContent = `${P.autor} · ${P.universidad} · ${new Date().getFullYear()}`;
+$('cifras').innerHTML =
+  `<div><dd>${pad(activas)}</dd><dt class="lbl">Materias activas</dt></div><div><dd>${pad(subidos)}</dd><dt class="lbl">Ejercicios subidos</dt></div>`;
+elegir(-1, true);
+
+/* Arranque del sistema, una vez por sesión */
+async function arranque() {
+  const noPrimera = (() => { try { return sessionStorage.getItem('boot'); } catch (e) { return 1; } })();
+  if (noPrimera || reduce) { $('boot').remove(); return inicio(); }
+  let omitir = false;
+  const salir = () => { omitir = true; };
+  addEventListener('keydown', salir, { once: true });
+  $('boot').addEventListener('pointerdown', salir, { once: true });
+  const lg = $('bootlog'), bar = $('bootbar');
+  const lineas = ['YoRHa // arranque del sistema', 'comprobando memoria ........ ok', 'montando unidad UEES ...... ok']
+    .concat(P.materias.map(m => `cargando ${m.corto || m.nombre} ... ok`)).concat(['', `bienvenido, ${P.autor.split(' ')[0]}.`]);
+  for (let i = 0; i < lineas.length && !omitir; i++) {
+    lg.textContent += lineas[i] + '\n';
+    bar.style.width = Math.round((i + 1) / lineas.length * 100) + '%';
+    await sleep(i === lineas.length - 1 ? 450 : 190);
+  }
+  try { sessionStorage.setItem('boot', '1'); } catch (e) {}
+  $('boot').classList.add('fuera');
+  setTimeout(() => $('boot').remove(), 700);
+  inicio();
+}
+function inicio() {
+  pod(`Informe: ${subidos} repositorios sincronizados en ${activas} materia${activas === 1 ? '' : 's'} activa${activas === 1 ? '' : 's'}.`);
+  pod('Propuesta: seleccionar una materia en el menú.');
+}
+arranque();
 </script>
 </body>
 </html>
