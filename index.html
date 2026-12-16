@@ -6,62 +6,126 @@
 <title>Portafolio Académico Profesional | Daniel León</title>
 <meta name="description" content="Repositorio centralizado para documentar mis proyectos y actividades de Desarrollo de Aplicaciones Web. Ingeniería en Sistemas - UEES.">
 <style>
-  :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2230; --mute:#5d6678; --acc:#2f5bea; --line:#e2e5ec; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:16px/1.55 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
-  header, main { max-width:960px; margin:0 auto; padding:0 20px; }
-  header { padding-top:48px; padding-bottom:12px; }
-  h1 { margin:0 0 4px; font-size:2rem; }
-  header p { margin:0; color:var(--mute); }
-  header a { color:var(--acc); }
-  h2 { margin:40px 0 2px; font-size:1.4rem; }
-  .tema { color:var(--mute); margin:0 0 16px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
-  .card img { width:100%; height:150px; object-fit:cover; border-bottom:1px solid var(--line); }
-  .body { padding:16px; display:flex; flex-direction:column; gap:8px; flex:1; }
-  .body h3 { margin:0; font-size:1.05rem; }
-  .tipo { font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; color:var(--acc); font-weight:600; }
-  .tags span { display:inline-block; font-size:.78rem; background:#eef1fb; color:var(--acc); padding:1px 8px; border-radius:99px; margin:0 4px 4px 0; }
-  .body p { margin:0; font-size:.92rem; }
-  .vacio { color:var(--mute); font-style:italic; }
-  .links { margin-top:auto; padding-top:8px; }
-  .links a { color:var(--acc); font-weight:600; text-decoration:none; }
-  footer { text-align:center; color:var(--mute); padding:48px 0 32px; font-size:.85rem; }
+  @font-face { font-family:"Jost"; src:url(fonts/jost-latin-300-normal.woff2) format("woff2"); font-weight:300; font-display:swap; }
+  @font-face { font-family:"Jost"; src:url(fonts/jost-latin-500-normal.woff2) format("woff2"); font-weight:500; font-display:swap; }
+  @font-face { font-family:"Hanken"; src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Hanken"; src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2"); font-weight:600; font-display:swap; }
+
+  /* Paleta de menú de sistema: dos tonos arena y tinta parda. Sin acento de color. */
+  :root {
+    --arena:#d4d0ba; --arena-2:#c6c2ab; --arena-3:#e2dfcd; --tinta:#4a473f; --tinta-2:#38362f; --tenue:#716d60;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  * { box-sizing:border-box; }
+  html { scrollbar-color:var(--tinta) var(--arena-2); }
+  body { margin:0; background:var(--arena); color:var(--tinta); font:400 1rem/1.65 "Hanken", system-ui, sans-serif; }
+  ::selection { background:var(--tinta); color:var(--arena); }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--tinta-2); outline-offset:3px; }
+
+  .marco { max-width:1080px; margin:0 auto; padding:0 clamp(1.25rem,5vw,3rem); }
+
+  /* Barra superior: línea fina + marcador cuadrado */
+  .barra { border-bottom:1px solid var(--tinta); }
+  .barra .marco { display:flex; justify-content:space-between; gap:1rem; padding-block:.9rem; font:500 .8rem/1 "Jost", sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+  .barra b { font-weight:500; display:flex; align-items:center; gap:.7rem; }
+  .barra b::before { content:""; width:.55rem; height:.55rem; background:var(--tinta); }
+
+  .portada { padding:clamp(3rem,9vw,7rem) 0 clamp(2.5rem,6vw,4.5rem); }
+  .portada h1 { font:300 clamp(2.6rem,10vw,7rem)/1 "Jost", sans-serif; letter-spacing:.12em; text-transform:uppercase; margin:0; }
+  .portada h1 span { display:block; clip-path:inset(0 100% 0 0); animation:barrido 1s var(--ease) .1s forwards; }
+  .portada h1 span + span { animation-delay:.3s; }
+  @keyframes barrido { to { clip-path:inset(0 0 0 0); } }
+  .portada p { margin:1.75rem 0 0; max-width:46ch; font-size:1.1rem; color:var(--tenue); }
+  .portada p a { color:var(--tinta); font-weight:600; }
+  .cifras { display:flex; gap:2.5rem; margin:2.25rem 0 0; padding:0; font:500 .8rem/1 "Jost", sans-serif; letter-spacing:.22em; text-transform:uppercase; font-variant-numeric:tabular-nums; }
+  .cifras div { display:flex; gap:.8rem; align-items:baseline; }
+  .cifras dd { margin:0; font:300 2.4rem/1 "Jost", sans-serif; letter-spacing:.05em; }
+  .cifras dt { order:2; }
+
+  /* Grupos: cada parcial es un menú */
+  .grupo { padding:clamp(2rem,5vw,3.5rem) 0; }
+  .grupo-cab { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem 2rem; padding-bottom:.9rem; border-bottom:1px solid var(--tinta); }
+  .grupo-cab h2 { font:500 1.15rem/1 "Jost", sans-serif; letter-spacing:.28em; text-transform:uppercase; margin:0; display:flex; align-items:center; gap:.8rem; }
+  .grupo-cab h2::before { content:""; width:.7rem; height:.7rem; border:1.5px solid var(--tinta); transform:rotate(45deg); }
+  .grupo-cab p { margin:0; color:var(--tenue); font-size:.95rem; }
+
+  ul.menu { list-style:none; margin:0; padding:0; }
+  /* La fila seleccionada se invierte: la marca del menú */
+  .item { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.2rem 1.5rem; padding:1.1rem 1.1rem 1.2rem 2.4rem; border-bottom:1px solid var(--arena-2); isolation:isolate; transition:color .2s var(--ease); }
+  .item::before { content:""; position:absolute; left:1.1rem; top:1.55rem; width:.5rem; height:.5rem; background:var(--tinta); transition:background-color .2s; }
+  .item::after { content:""; position:absolute; inset:0; background:var(--tinta); z-index:-1; clip-path:inset(0 100% 0 0); transition:clip-path .45s var(--ease); }
+  .item:hover, .item:focus-within { color:var(--arena); }
+  .item:hover::after, .item:focus-within::after { clip-path:inset(0 0 0 0); }
+  .item:hover::before, .item:focus-within::before { background:var(--arena); }
+  .item h3 { font:500 clamp(1.1rem,2.4vw,1.4rem)/1.25 "Jost", sans-serif; letter-spacing:.1em; text-transform:uppercase; margin:0; }
+  .item .tipo { font:500 .78rem/1 "Jost", sans-serif; letter-spacing:.2em; text-transform:uppercase; padding-top:.45rem; text-align:right; white-space:nowrap; opacity:.75; }
+  .item .tec { grid-column:1; margin:0; font-size:.9rem; letter-spacing:.04em; opacity:.8; }
+  .item .desc, .item .aprendido { grid-column:1; margin:.45rem 0 0; max-width:64ch; }
+  .item .desc.pendiente { opacity:.6; }
+  .item .aprendido b { font-weight:600; }
+  .item figure { grid-column:1 / -1; margin:.9rem 0 0; }
+  .item img { display:block; width:100%; max-width:620px; border:1px solid currentColor; }
+  .item .enlace, .item .sin-repo { grid-column:1; justify-self:start; margin-top:.7rem; font:500 .8rem/1 "Jost", sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+  .item .enlace { padding:.55rem .9rem; border:1px solid currentColor; text-decoration:none; transition:background-color .2s, color .2s; }
+  .item .enlace::after { content:"  ›"; }
+  .item .enlace:hover { background:var(--arena); color:var(--tinta-2); }
+  .item .sin-repo { opacity:.6; padding-block:.55rem; }
+  @media (max-width:540px) { .item { grid-template-columns:1fr; } .item .tipo { text-align:left; order:-1; padding:0 0 .35rem; } }
+
+  footer .marco { border-top:1px solid var(--tinta); padding-block:1.25rem 3rem; margin-top:1rem; font:500 .75rem/1 "Jost", sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--tenue); }
+
+  @media (prefers-reduced-motion:reduce) { .portada h1 span { animation:none; clip-path:none; } .item::after, .item { transition:none; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>Portafolio Académico Profesional</h1>
-  <p id="sub"></p>
+<div class="barra"><div class="marco"><b id="curso"></b><span id="uni"></span></div></div>
+<header class="portada">
+  <div class="marco">
+    <h1 id="nombre" aria-label=""></h1>
+    <p id="intro"></p>
+    <dl class="cifras" id="cifras"></dl>
+  </div>
 </header>
-<main id="app"></main>
-<footer id="foot"></footer>
+<main class="marco" id="app"></main>
+<footer><div class="marco" id="foot"></div></footer>
 <script src="data.js"></script>
 <script>
 const P = PORTAFOLIO;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('sub').innerHTML =
-  `${esc(P.curso)} · ${esc(P.universidad)} · ${esc(P.autor)} · <a href="${esc(P.github)}">GitHub</a>`;
+
+document.getElementById('curso').textContent = P.curso;
+document.getElementById('uni').textContent = P.universidad;
+
+const [nom, ...ape] = P.autor.split(' ');
+const h1 = document.getElementById('nombre');
+h1.setAttribute('aria-label', P.autor);
+h1.innerHTML = `<span aria-hidden="true">${esc(nom)}</span><span aria-hidden="true">${esc(ape.join(' '))}</span>`;
+
+document.getElementById('intro').innerHTML =
+  `Portafolio académico profesional. Proyectos y actividades de clase, cada uno con su repositorio en <a href="${esc(P.github)}">GitHub</a>.`;
+
+const total = P.parciales.reduce((n, p) => n + p.actividades.length, 0);
+document.getElementById('cifras').innerHTML =
+  `<div><dt>Actividades</dt><dd>${total}</dd></div><div><dt>Parciales</dt><dd>${P.parciales.length}</dd></div>`;
+
 document.getElementById('app').innerHTML = P.parciales.map(p => `
-  <section>
-    <h2>${esc(p.nombre)}</h2>
-    <p class="tema">${esc(p.tema)}</p>
-    <div class="grid">${p.actividades.map(a => `
-      <article class="card">
-        ${a.imagen ? `<img src="${esc(a.imagen)}" alt="Captura de ${esc(a.titulo)}">` : ''}
-        <div class="body">
-          <span class="tipo">${esc(a.tipo)}</span>
-          <h3>${esc(a.titulo)}</h3>
-          <div class="tags">${a.tecnologias.map(t => `<span>${esc(t)}</span>`).join('')}</div>
-          <p class="${a.descripcion ? '' : 'vacio'}">${esc(a.descripcion || 'Descripción pendiente.')}</p>
-          ${a.aprendizajes ? `<p><strong>Aprendí:</strong> ${esc(a.aprendizajes)}</p>` : ''}
-          <div class="links">${a.repo ? `<a href="${esc(a.repo)}">Ver repositorio →</a>` : '<span class="vacio">Sin repositorio</span>'}</div>
-        </div>
-      </article>`).join('')}
-    </div>
+  <section class="grupo">
+    <div class="grupo-cab"><h2>${esc(p.nombre)}</h2><p>${esc(p.tema)}</p></div>
+    <ul class="menu">${p.actividades.map(a => `
+      <li class="item">
+        <h3>${esc(a.titulo)}</h3>
+        <span class="tipo">${esc(a.tipo)}</span>
+        ${a.tecnologias.length ? `<p class="tec">${a.tecnologias.map(esc).join(' / ')}</p>` : ''}
+        <p class="desc${a.descripcion ? '' : ' pendiente'}">${esc(a.descripcion || 'Descripción pendiente.')}</p>
+        ${a.aprendizajes ? `<p class="aprendido"><b>Aprendí:</b> ${esc(a.aprendizajes)}</p>` : ''}
+        ${a.imagen ? `<figure><img src="${esc(a.imagen)}" alt="Captura de ${esc(a.titulo)}" loading="lazy"></figure>` : ''}
+        ${a.repo ? `<a class="enlace" href="${esc(a.repo)}">Repositorio</a>` : '<span class="sin-repo">Sin repositorio</span>'}
+      </li>`).join('')}
+    </ul>
   </section>`).join('');
-document.getElementById('foot').textContent = `${P.autor} · ${new Date().getFullYear()}`;
+
+document.getElementById('foot').textContent = `${P.autor} · ${P.universidad} · ${new Date().getFullYear()}`;
 </script>
 </body>
 </html>
