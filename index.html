@@ -63,7 +63,18 @@
   .b-menu { grid-area:2/1; position:sticky; top:1rem; } .b-panel { grid-area:2/2; min-width:0; } .b-log { grid-area:2/3; position:sticky; top:1rem; }
   @media (max-height:760px) { .b-menu, .b-log { position:static; } }
   @media (max-width:1100px) { .main { grid-template-columns:minmax(210px,260px) minmax(0,1fr); grid-template-rows:auto; } .b-reloj { grid-area:1/1; } .b-nombre { grid-area:1/2; } .b-menu { grid-area:2/1; } .b-panel { grid-area:2/2; } .b-estado { grid-area:3/1; } .b-log { grid-area:3/2; position:static; } }
-  @media (max-width:760px) { .main { grid-template-columns:1fr; } .b-reloj,.b-nombre,.b-estado,.b-menu,.b-panel,.b-log { grid-area:auto; position:static; } .top .sub, .top .fin { display:none; } }
+  @media (max-width:900px) { .top .fin { display:none; } .top b { white-space:normal; } }
+  @media (max-width:760px) {
+    .menu { display:flex; overflow-x:auto; gap:.5rem; padding:0 0 .6rem; margin:0 -1rem; padding-inline:1rem; scrollbar-width:thin; scroll-snap-type:x proximity; }
+    .menu button { flex:none; white-space:nowrap; scroll-snap-align:start; padding-left:1.6rem; }
+    .menu button:hover { transform:none; }
+    .menu button[aria-pressed="true"]::after { display:none; }
+    .menu button .n { margin-left:.4rem; }
+    .tecs { margin-top:.6rem; } .tecs #tecs { flex-wrap:nowrap; overflow-x:auto; margin:0 -1rem; padding:0 1rem .5rem; scrollbar-width:thin; }
+    .tecs .chip { flex:none; white-space:nowrap; }
+    .b-estado .cifras dd { font-size:2rem; }
+  }
+  @media (max-width:760px) { .main { grid-template-columns:minmax(0,1fr); } .main > * { min-width:0; } .b-reloj,.b-nombre,.b-estado,.b-menu,.b-panel,.b-log { grid-area:auto; position:static; } .top .sub, .top .fin { display:none; } }
 
   /* Reloj, barra del día, fecha */
   .reloj { font:300 clamp(3rem,6vw,5.2rem)/.95 var(--cond); letter-spacing:.02em; font-variant-numeric:tabular-nums; }
