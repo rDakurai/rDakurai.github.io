@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portafolio Académico Profesional | Daniel León</title>
+<meta name="theme-color" content="#d3cfb9">
 <meta name="description" content="Repositorio centralizado para documentar mis proyectos y ejercicios universitarios. Ingeniería en Sistemas - UEES.">
 <script>
-  try { var t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  try { var t = localStorage.getItem('tema'); if (t) { document.documentElement.dataset.theme = t; if (t === 'oscuro') document.querySelector('meta[name=theme-color]').content = '#2a2924'; } } catch (e) {}
   // La pantalla de arranque se decide antes del primer pintado: una vez por sesión, y no con movimiento reducido.
   try { if (!sessionStorage.getItem('boot') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className += ' booting'; } catch (e) {}
 </script>
@@ -16,7 +17,7 @@
   @font-face { font-family:"Barlow"; src:url(fonts/barlow-latin-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
   @font-face { font-family:"Barlow"; src:url(fonts/barlow-latin-500-normal.woff2) format("woff2"); font-weight:500; font-display:swap; }
 
-  :root[data-theme="claro"] { --bg:#d3cfb9; --panel:#dcd9c5; --ink:#4a473f; --ink-strong:#34322b; --mute:#7a7664; --sel-bg:#4a473f; --sel-fg:#dcd9c5; --hair:rgba(74,71,63,.28); --grid:rgba(74,71,63,.08); }
+  :root[data-theme="claro"] { --bg:#d3cfb9; --panel:#dcd9c5; --ink:#4a473f; --ink-strong:#34322b; --mute:#5c5848; --sel-bg:#4a473f; --sel-fg:#dcd9c5; --hair:rgba(74,71,63,.28); --grid:rgba(74,71,63,.08); }
   :root[data-theme="oscuro"] { --bg:#2a2924; --panel:#33312c; --ink:#d3cfb9; --ink-strong:#ece8d3; --mute:#979381; --sel-bg:#d3cfb9; --sel-fg:#2a2924; --hair:rgba(211,207,185,.26); --grid:rgba(211,207,185,.07); }
   :root { --ease:cubic-bezier(.16,1,.3,1); --cond:"BarlowC", "Arial Narrow", sans-serif; --ui:"Barlow", system-ui, sans-serif; }
 
@@ -24,6 +25,10 @@
   html { scrollbar-color:var(--ink) var(--bg); }
   body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font:400 1rem/1.55 var(--ui); transition:background-color .4s, color .4s; overflow-x:hidden; }
   ::selection { background:var(--sel-bg); color:var(--sel-fg); }
+  html { color-scheme:light; } html[data-theme=oscuro] { color-scheme:dark; }
+  h1,h2,h3 { text-wrap:balance; }
+  .saltar { position:absolute; left:.5rem; top:-4rem; z-index:70; padding:.6rem 1rem; background:var(--sel-bg); color:var(--sel-fg); } .saltar:focus { top:.5rem; }
+  button, a { touch-action:manipulation; }
   button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; padding:0; text-align:left; }
   a { color:inherit; }
   :focus-visible { outline:2px solid var(--ink-strong); outline-offset:3px; }
@@ -64,7 +69,7 @@
   .reloj { font:300 clamp(3rem,6vw,5.2rem)/.95 var(--cond); letter-spacing:.02em; font-variant-numeric:tabular-nums; }
   .reloj small { font-size:.36em; margin-left:.35em; color:var(--mute); }
   .dia { height:7px; margin:1rem 0 .85rem; border:1px solid var(--ink); padding:1px; }
-  .dia i { display:block; height:100%; width:0; background:var(--ink); transition:width 1s linear; }
+  .dia i { display:block; height:100%; width:100%; background:var(--ink); transform:scaleX(0); transform-origin:left; transition:transform 1s linear; }
   .fecha { display:flex; gap:.7rem; align-items:center; }
   .fecha::before { content:""; width:.45rem; height:.45rem; background:var(--ink); flex:none; }
 
@@ -191,6 +196,7 @@
   .act:hover .entrar { background:var(--sel-fg); color:var(--sel-bg); }
   .sin-repo { opacity:.6; }
   .vacio { padding:2.2rem 0 1rem; text-align:center; color:var(--mute); }
+  .vacio .lbl { text-transform:none; letter-spacing:.04em; font-size:.9rem; }
   .vacio strong { display:block; margin-bottom:.4rem; font:300 2rem/1 var(--cond); letter-spacing:.2em; text-transform:uppercase; color:var(--ink); }
   @media (max-width:560px) { .act { grid-template-columns:1fr; } .act .quien { grid-column:1; grid-row:auto; align-items:flex-start; text-align:left; order:-1; flex-direction:row; flex-wrap:wrap; border:0; padding:0; gap:.4rem .9rem; } .vista { margin-left:0; } }
 
@@ -241,6 +247,7 @@
 </style>
 </head>
 <body>
+<a class="saltar" href="#panel">Saltar al contenido</a>
 <div id="boot" aria-hidden="true"></div>
 <div class="fondo" id="fondo" aria-hidden="true">
   <div class="rejilla"></div>
@@ -314,6 +321,7 @@ function pintarTema() {
 $('tema').onclick = () => {
   const n = document.documentElement.dataset.theme === 'oscuro' ? 'claro' : 'oscuro';
   document.documentElement.dataset.theme = n;
+  document.querySelector('meta[name=theme-color]').content = n === 'oscuro' ? '#2a2924' : '#d3cfb9';
   try { localStorage.setItem('tema', n); } catch (e) {}
   pintarTema();
   pod(`Informe: pantalla en modo ${n}.`);
@@ -338,7 +346,7 @@ function tic() {
   const d = new Date();
   $('reloj').innerHTML = `${pad(d.getHours())}:${pad(d.getMinutes())}<small>${pad(d.getSeconds())}</small>`;
   const pct = (d.getHours()*3600 + d.getMinutes()*60 + d.getSeconds()) / 864;
-  $('dia-fill').style.width = pct.toFixed(2) + '%'; $('dia').setAttribute('aria-valuenow', Math.floor(pct));
+  $('dia-fill').style.transform = `scaleX(${(pct / 100).toFixed(4)})`; $('dia').setAttribute('aria-valuenow', Math.floor(pct));
   $('fecha').textContent = d.toLocaleDateString('es', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
 }
 tic(); setInterval(tic, 1000);
