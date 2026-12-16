@@ -124,6 +124,9 @@
   .chip { padding:.3rem .55rem; border:1px solid var(--hair); font:500 .7rem/1 var(--ui); letter-spacing:.14em; text-transform:uppercase; transition:background-color .2s, color .2s, border-color .2s; }
   .chip:hover { border-color:var(--ink); }
   .chip[aria-pressed="true"] { background:var(--sel-bg); color:var(--sel-fg); border-color:var(--sel-bg); }
+  .chip.ord[data-dir]::after { content:""; display:inline-block; margin-left:.55rem; vertical-align:.12em; border:.32rem solid transparent; }
+  .chip.ord[data-dir=asc]::after { border-bottom:.42rem solid currentColor; border-top-width:0; }
+  .chip.ord[data-dir=desc]::after { border-top:.42rem solid currentColor; border-bottom-width:0; }
   .chip em { font-style:normal; opacity:.6; margin-left:.35rem; }
 
   /* Panel central */
@@ -381,6 +384,7 @@ function pod(texto) {
 /* Estado de la vista: -2 destacadas, -1 todas, 0..n materia; orden y filtro por tecnología */
 let sel = -2, tec = [], vista = (localStorage.getItem('vista') || 'lista'), orden = { campo:'fecha', dir:-1 };
 const NOMBRES = { fecha:'Fecha', nombre:'Nombre', tipo:'Tipo' };
+const AYUDA = { fecha:'Ordenar por fecha: clic de nuevo invierte el sentido', nombre:'Ordenar alfabéticamente por título', tipo:'Ordenar por tipo de trabajo (taller, práctica, proyecto…)' };
 
 function actividades() {
   let a = sel === -2 ? destacadas : sel === -1 ? todas : P.materias[sel].actividades;
@@ -429,7 +433,7 @@ function htmlPanel() {
   const titulo = sel === -2 ? 'Destacadas' : sel === -1 ? 'Todas las materias' : m.nombre;
   const tecs = [...new Set(base.flatMap(a => a.tecnologias))];
   const barra = base.length > 1 ? `<div class="barra-orden"><span class="lbl">Ordenar</span>${Object.keys(NOMBRES).map(c =>
-      `<button type="button" class="chip" data-o="${c}" aria-pressed="${orden.campo === c}">${NOMBRES[c]}${orden.campo === c ? (orden.dir > 0 ? ' ▴' : ' ▾') : ''}</button>`).join('')}
+      `<button type="button" class="chip ord" data-o="${c}" aria-pressed="${orden.campo === c}" ${orden.campo === c ? `data-dir="${orden.dir > 0 ? 'asc' : 'desc'}"` : ''} title="${AYUDA[c]}">${NOMBRES[c]}</button>`).join('')}
       ${tec.length ? `<button type="button" class="limpiar" data-limpiar="1">${tec.map(esc).join(" · ")}</button>` : ''}
       <span class="vista"><span class="lbl">Vista</span>${[['lista','Lista'],['cuadros','Cuadros']].map(([v, n]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${vista === v}">${n}</button>`).join('')}</span></div>` : '';
   const lista = acts.length
